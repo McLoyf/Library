@@ -1,21 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Library</title>
-<link rel="stylesheet" href="./style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
 </head>
 <body>
 
 
 <header class="header">
-    <div class="header-top">
     <div class="header-bottom">
         <div class="header-actions">
-            <button>New</button>
-            <button>Upload</button>
-            <button>Delete</button>
+                <button type="button" id="new-book-button">New Book</button>
+                <dialog id="book-dialog">
+                    <form id="book-form">
+                        <h3>Add New Book</h3>
+
+                        <label>
+                            Title
+                            <input type="text" id="book-title" required>
+                        </label>
+
+                        <label>
+                            Author
+                            <input type="text" id="book-author" required>
+                        </label>
+
+                        <label>
+                            Pages
+                            <input type="number" id="book-pages" required>
+                        </label>
+
+                        <label>
+                            Read
+                            <select id="book-read">
+                                <option value="0">Not read</option>
+                                <option value="1">Read</option>
+                            </select>
+                        </label>
+
+                        <div class="dialog-actions">
+                            <button type="submit">Add Book</button>
+                            <button type="button" id="cancel">Cancel</button>
+                        </div>
+                    </form>
+                </dialog>
         </div>
 
     </div>
@@ -78,5 +109,4 @@
     </div>
     </section>
 </body>
-<script src="./script.js" defer></script>
 </html>

@@ -151,3 +151,8 @@ h2{
     margin: 0 0 0 0;
     font-size: 1.25rem;
 }
+
+#new-book-button { 
+  position: relative; 
+  z-index: 9999; 
+}
