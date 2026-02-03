@@ -20,17 +20,14 @@ function Book(name, author, length, read){
     this.id = crypto.randomUUID();
 
     this.info = function(){
-        if (read === 0){
-            return (`${this.name} by ${this.author}, ${this.length} pages, not read yet`);
-        } else {
-            return (`${this.name} by ${this.author}, ${this.length} pages, read`);
-        }
+        return `${this.name} by ${this.author}, ${this.length} pages, ${this.read === 1 ? "read" : "not read yet"}`;
     }
 }
 
-Book.prototype.toggleRead = function() {
-    this.read = !this.read;
-}
+Book.prototype.toggleRead = function () {
+  this.read = this.read === 0 ? 1 : 0;
+};
+
 
 function addBookToLibrary(name, author, length, read){
     const myBook = new Book(name, author, length, read);
@@ -38,28 +35,63 @@ function addBookToLibrary(name, author, length, read){
     renderLibrary();
 }
 
-function renderLibrary(){
-    const projectList = document.querySelector(".project-list");
-    if (!projectList) return;
-
-    projectList.innerHTML = "";
-
-    myLibrary.forEach((book) =>{
-        const card = document.createElement("article");
-        card.classList.add("project-card");
-
-        const title = document.createElement("h3");
-        title.textContent = book.name;
-
-        const info = document.createElement("p");
-        info.textContent = book.info();
-
-        card.appendChild(title);
-        card.appendChild(info);
-        
-        projectList.appendChild(card);
-    })
+function removeBookFromLibrary(bookID){
+    const index = myLibrary.findIndex((b) => b.id === bookID);
+    if (index !== -1) myLibrary.splice(index, 1);
 }
+
+
+function renderLibrary() {
+  const projectList = document.querySelector(".project-list");
+  if (!projectList) return;
+
+  projectList.innerHTML = "";
+
+  myLibrary.forEach((book) => {
+    const card = document.createElement("article");
+    card.classList.add("project-card");
+    card.dataset.id = book.id;
+
+    if (book.read === 1) card.classList.add("read");
+
+    const title = document.createElement("h3");
+    title.textContent = book.name;
+
+    const info = document.createElement("p");
+    info.textContent = `${book.author} • ${book.length} pages`;
+
+    const status = document.createElement("p");
+    status.classList.add("read-status");
+    status.textContent = book.read === 1 ? "Status: Read" : "Status: Not read";
+
+    const actions = document.createElement("div");
+    actions.classList.add("book-actions");
+
+    const toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.classList.add("toggle-read");
+    toggleBtn.dataset.id = book.id;
+    toggleBtn.textContent = book.read === 1 ? "Not Read" : "Read";
+
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.classList.add("remove-book");
+    removeBtn.dataset.id = book.id;
+    removeBtn.textContent = "Remove";
+
+    actions.appendChild(toggleBtn);
+    actions.appendChild(removeBtn);
+
+    card.appendChild(title);
+    card.appendChild(info);
+    card.appendChild(status);
+    card.appendChild(actions);
+
+    projectList.appendChild(card);
+  });
+}
+
+
 
 cancel.addEventListener("click", () =>{
     dialog.close();
@@ -69,6 +101,27 @@ document.addEventListener("click", (e) => {
     if (!e.target.closest("#new-book-button")) return;
     document.querySelector("#book-dialog").showModal();
 });
+
+document.querySelector(".project-list").addEventListener("click", (e) => {
+  const toggleBtn = e.target.closest(".toggle-read");
+  if (toggleBtn) {
+    const bookId = toggleBtn.dataset.id;
+    const book = myLibrary.find((b) => b.id === bookId);
+    if (!book) return;
+
+    book.toggleRead();
+    renderLibrary();
+    return;
+  }
+
+  const removeBtn = e.target.closest(".remove-book");
+  if (removeBtn) {
+    const bookId = removeBtn.dataset.id;
+    removeBookFromLibrary(bookId);
+    renderLibrary();
+  }
+});
+
 
 form.addEventListener('submit', (e) => {
     e.preventDefault();

@@ -50,7 +50,7 @@ body{
     gap: 1rem;
 }
 
-.header-actions button{
+button{
     border: none;
     padding: 0.75rem 1.5rem;
     border-radius: 999px;
@@ -58,11 +58,16 @@ body{
     color: white;
     font-weight: 700;
     cursor: pointer;
+    margin-right: 0.75rem;
 }
 
-.header-actions button:hover{
+button:hover{
     filter:brightness(0.90);
     transform: scale(0.98);
+}
+
+.dialog-actions{
+    margin-top: 2rem;;
 }
 
 .content{
@@ -75,12 +80,12 @@ body{
    grid-area: 2 / 1 / span 3 / span 3;
 }
 
-.projects{
+.books{
     display: grid;
     grid-column: 1 / span 2;
 }
 
-.projects h2{
+.books h2{
     margin: 0 0 1rem 0;
     font-size: 1.25rem;
 }
@@ -147,12 +152,25 @@ body{
     stroke: #1992d4;
 }
 
-h2{
-    margin: 0 0 0 0;
-    font-size: 1.25rem;
+form {
+    background: white;
+    border-radius: 12px;
+    padding: 0.75rem;
+    position: relative;
+    min-height: 140px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 0.5rem;
 }
 
-#new-book-button { 
-  position: relative; 
-  z-index: 9999; 
+form input {
+    border-radius: 8px;
+    padding: 0.25rem;
+    display: block;
+    margin-top: 0.25rem;
+}
+
+form h3 {
+    display: block;
+    text-align: center;
 }
