@@ -42,7 +42,7 @@ button:hover{
 
 .content{
    display: grid;
-   grid-template-columns: 1fr 1fr 1fr 1fr;
+   grid-template-columns: 1fr 1fr 1fr;
    gap: 2rem;
    align-items: start;
    padding: 2rem;
@@ -61,7 +61,7 @@ button:hover{
 
 .project-list{
     display: grid;
-    grid-template-columns: repeat(6, minmax(260px, 1fr));
+    grid-template-columns: repeat(4, minmax(285px, 1fr));
     gap: 1.5rem;
 }
 
@@ -98,27 +98,6 @@ button:hover{
   background: #f0b429;
   border-top-left-radius: 12px;
   border-bottom-left-radius: 12px;
-}
-
-.star{
-    margin-left : auto;
-    margin-right: 0;
-}
-
-.star path{
-    fill: none;
-    stroke: '#e66d2b';
-    transition: fill 0.2s ease;
-    cursor: pointer;
-}
-
-.star:hover{
-    transform: scale(1.1);
-}
-
-.star.filled path{
-    fill: #1992d4;
-    stroke: #1992d4;
 }
 
 form {
