@@ -1,16 +1,9 @@
-const stars = document.querySelectorAll('.star');
 const newBookBtn = document.querySelector("#new-book-button");
 const dialog = document.querySelector("#book-dialog");
 const cancelBtn = document.querySelector("#cancel-dialog");
 const form = document.querySelector("#book-form");
 
 const myLibrary = [];
-
-stars.forEach(star => {
-    star.addEventListener("click", () => {
-        star.classList.toggle("filled");
-    })
-})
 
 function Book(name, author, length, read){
     this.name = name;
@@ -142,3 +135,5 @@ addBookToLibrary('Moby Dick', 'Herman Melville', 635, 0);
 addBookToLibrary('Dune', 'Frank Herbert', 412, 0);
 addBookToLibrary('The Great Gatsby', 'F. Scott Fitzgerald', 180, 1);
 addBookToLibrary('1984', 'George Orwell', 182, 1);
+addBookToLibrary('Lord of the Flies', 'William Golding', 190, 1);
+addBookToLibrary('The Odyssey', 'Homer', 416, 0);
